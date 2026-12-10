@@ -8,7 +8,6 @@ Home Assistant enthusiast and developer of custom integrations, mostly focused o
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-custom%20integrations-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-custom%20repositories-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/)
 
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=geertmeersman&theme=dark&show_icons=true)
 
 ## 🏠 Home Assistant Integrations
 
