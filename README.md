@@ -7,6 +7,7 @@ Most of my work revolves around [Home Assistant](https://www.home-assistant.io/)
 Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hosted web tools, and occasionally dive into BLE reverse engineering when a charger refuses to talk to anything else.
 
 [![buyme_coffee](https://img.shields.io/badge/Buy%20me%20an%20Omer-donate-yellow?style=for-the-badge&logo=buymeacoffee)](https://www.buymeacoffee.com/geertmeersman)
+[![Discord](https://img.shields.io/badge/Discord-geertmeersman-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/geertmeersman)
 
 ![Total stars](https://img.shields.io/github/stars/geertmeersman?affiliations=OWNER&label=Total%20Stars&style=flat)
 ![Followers](https://img.shields.io/github/followers/geertmeersman?label=Followers&style=flat)
