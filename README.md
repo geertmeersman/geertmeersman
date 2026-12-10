@@ -1,6 +1,10 @@
 # Hi, I'm Geert Meersman 👋
 
-Home Assistant enthusiast and developer of custom integrations, mostly focused on Belgian services, mobility, energy, and practical day-to-day automation.
+I'm a Belgian software enthusiast with a passion for home automation, smart energy, and practical day-to-day tooling. When I notice a missing integration, app, or tool in my workflow, I don't wait — I build it myself.
+
+Most of my work revolves around [Home Assistant](https://www.home-assistant.io/), where I develop custom integrations mainly for Belgian services: mobile subscriptions, energy, EV charging, mobility, waste collection, and more. If something can be automated or monitored, chances are I've already tried.
+
+Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hosted web tools, and occasionally dive into BLE reverse engineering when a charger refuses to talk to anything else.
 
 [![buyme_coffee](https://img.shields.io/badge/Buy%20me%20an%20Omer-donate-yellow?style=for-the-badge&logo=buymeacoffee)](https://www.buymeacoffee.com/geertmeersman)
 
