@@ -2,6 +2,8 @@
 
 Home Assistant enthusiast and developer of custom integrations, mostly focused on Belgian services, mobility, energy, and practical day-to-day automation.
 
+[![buyme_coffee](https://img.shields.io/badge/Buy%20me%20an%20Omer-donate-yellow?style=for-the-badge&logo=buymeacoffee)](https://www.buymeacoffee.com/geertmeersman)
+
 ![Total stars](https://img.shields.io/github/stars/geertmeersman?affiliations=OWNER&label=Total%20Stars&style=flat)
 ![Followers](https://img.shields.io/github/followers/geertmeersman?label=Followers&style=flat)
 [![GitHub profile](https://img.shields.io/badge/GitHub-geertmeersman-181717?logo=github&logoColor=white)](https://github.com/geertmeersman)
