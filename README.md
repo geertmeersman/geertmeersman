@@ -55,11 +55,11 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 | Project | Stars | Pulls | Last commit |
 |---|---:|---:|---|
 | [ev-charger-server](https://github.com/geertmeersman/ev-charger-server)<br>Lightweight server for managing and visualizing EV charger data | 2 | <span style="white-space: nowrap;">[5,368](https://hub.docker.com/r/geertmeersman/ev-charger-server)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/ev-charger-server/commits)</span> |
-| [tricount-web](https://github.com/geertmeersman/tricount-web)<br>Tricount web interface | 2 | <span style="white-space: nowrap;">[5,948](https://hub.docker.com/r/geertmeersman/tricount-web)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/tricount-web/commits)</span> |
+| [tricount-web](https://github.com/geertmeersman/tricount-web)<br>Tricount web interface | 2 | <span style="white-space: nowrap;">[5,951](https://hub.docker.com/r/geertmeersman/tricount-web)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/tricount-web/commits)</span> |
 | [auth-service](https://github.com/geertmeersman/auth-service)<br>Headless Chromium auth service for Home Assistant integrations (Mbrella, ...) | 0 | <span style="white-space: nowrap;">[245](https://hub.docker.com/r/geertmeersman/auth-service)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/auth-service/commits)</span> |
-| [github-scripts](https://github.com/geertmeersman/github-scripts)<br>GitHub Dependabot Auto-Merge & Scripts | 0 | — | <span style="white-space: nowrap;">[yesterday](https://github.com/geertmeersman/github-scripts/commits)</span> |
+| [github-scripts](https://github.com/geertmeersman/github-scripts)<br>GitHub Dependabot Auto-Merge & Scripts | 0 | <span style="white-space: nowrap;">[6,865](https://hub.docker.com/r/geertmeersman/github-scripts)</span> | <span style="white-space: nowrap;">[yesterday](https://github.com/geertmeersman/github-scripts/commits)</span> |
 | [ha-fleet-monitor](https://github.com/geertmeersman/ha-fleet-monitor)<br>Dashboard to monitor multiple Home Assistant instances | 0 | <span style="white-space: nowrap;">[2,859](https://hub.docker.com/r/geertmeersman/ha-fleet-monitor)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/ha-fleet-monitor/commits)</span> |
-| [print-color-test](https://github.com/geertmeersman/print-color-test)<br>Keep your printer's ink flow with color test pages | 0 | — | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/print-color-test/commits)</span> |
+| [print-color-test](https://github.com/geertmeersman/print-color-test)<br>Keep your printer's ink flow with color test pages | 0 | <span style="white-space: nowrap;">[6,426](https://hub.docker.com/r/geertmeersman/print-color-test)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/print-color-test/commits)</span> |
 | [qr-generator](https://github.com/geertmeersman/qr-generator)<br>Self-hosted QR code generator for URLs, SEPA, WiFi, vCards | 0 | <span style="white-space: nowrap;">[2,523](https://hub.docker.com/r/geertmeersman/qr-generator)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/qr-generator/commits)</span> |
 | [ueberboese-web](https://github.com/geertmeersman/ueberboese-web)<br>Real-time web controller for Bose SoundTouch systems | 0 | <span style="white-space: nowrap;">[1,278](https://hub.docker.com/r/geertmeersman/ueberboese-web)</span> | <span style="white-space: nowrap;">[2&nbsp;days&nbsp;ago](https://github.com/geertmeersman/ueberboese-web/commits)</span> |
 
@@ -78,4 +78,4 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 
 </details>
 
-<sub>Last updated: 2026-12-25 21:12 UTC</sub>
+<sub>Last updated: 2026-12-25 21:16 UTC</sub>
