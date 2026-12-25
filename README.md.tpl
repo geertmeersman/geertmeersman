@@ -18,8 +18,8 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 
 ## 🏠 Home Assistant Integrations
 
-| Integration | Stars | Version | Issues | Last commit | Downloads latest release |
-|---|---:|---|---:|---|---|
+| | Integration | Stars | Version | Issues | Last commit | Downloads latest release |
+|---|---|---:|---|---:|---|---|
 {{HA_INTEGRATIONS_TABLE}}
 
 ## ⚡ ESPHome
@@ -34,6 +34,12 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 |---|---:|---|
 {{LOVELACE_TABLE}}
 
+## 🛠️ Tools & Other Projects
+
+| Project | Stars | Last commit |
+|---|---:|---|
+{{TOOLS_TABLE}}
+
 ## 🐍 Python Libraries
 
 <details>
@@ -44,11 +50,5 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 {{ARCHIVED_LIBS_LIST}}
 
 </details>
-
-## 🛠️ Tools & Other Projects
-
-| Project | Stars | Last commit |
-|---|---:|---|
-{{TOOLS_TABLE}}
 
 <sub>Last updated: {{UPDATED_AT}} UTC</sub>

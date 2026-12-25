@@ -6,7 +6,7 @@ import os
 import re
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 OWNER = "geertmeersman"
@@ -78,6 +78,15 @@ def gh_get(path: str, token: str | None) -> dict | list | None:
         raise
 
 
+def url_exists(url: str) -> bool:
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "readme-updater-script"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return 200 <= resp.status < 300
+    except Exception:
+        return False
+
+
 def badge_escape(text: str) -> str:
     return text.replace("-", "--").replace("_", "__").replace(" ", "%20")
 
@@ -98,6 +107,13 @@ def fetch_repo_stats(repo: str, token: str | None) -> dict:
 
     tag = release_data.get("tag_name") or "—"
     pushed = repo_data.get("pushed_at") or repo_data.get("updated_at")
+    default_branch = repo_data.get("default_branch") or "main"
+
+    icon_url = (
+        f"https://raw.githubusercontent.com/{OWNER}/{repo}/{default_branch}"
+        f"/custom_components/{repo}/brand/icon.png"
+    )
+    has_icon = url_exists(icon_url)
 
     return {
         "stars": int(repo_data.get("stargazers_count", 0)),
@@ -105,6 +121,7 @@ def fetch_repo_stats(repo: str, token: str | None) -> dict:
         "last_commit": fmt_date(pushed),
         "release": tag,
         "downloads": downloads,
+        "icon_url": icon_url if has_icon else None,
     }
 
 
@@ -154,7 +171,13 @@ def main() -> None:
     ha_rows = []
     for repo, desc in HA_INTEGRATIONS:
         s = stats[repo]
+        icon_cell = (
+            f'<img src="{s["icon_url"]}" width="24" height="24" alt="{repo} icon">'
+            if s["icon_url"]
+            else "—"
+        )
         ha_rows.append(
+            f"| {icon_cell} "
             f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
             f"| {s['stars']} "
             f"| [{s['release']}](https://github.com/{OWNER}/{repo}/releases/latest) "
@@ -189,7 +212,7 @@ def main() -> None:
         for repo, desc in TOOLS_PROJECTS
     ]
 
-    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    now_utc = datetime.now(UTC).strftime("%Y-%m-%d %H:%M")
 
     rendered = template_path.read_text(encoding="utf-8")
     replacements = {
