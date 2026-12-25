@@ -11,6 +11,7 @@ from pathlib import Path
 
 OWNER = "geertmeersman"
 API_BASE = "https://api.github.com"
+SORT_BY = os.environ.get("README_SORT_BY", "stars_downloads_alfa").lower()
 
 HA_INTEGRATIONS = [
     ("aa_drink", "AA Drink Boost Club"),
@@ -144,14 +145,30 @@ def fetch_repo_stats(repo: str, token: str | None, now_utc: datetime) -> dict:
     }
 
 
-def sort_by_stars_then_name(
+def sort_items(
     items: list[tuple[str, str]],
     stats: dict[str, dict],
+    *,
+    include_downloads: bool = False,
+    mode: str = SORT_BY,
 ) -> list[tuple[str, str]]:
-    return sorted(
-        items,
-        key=lambda item: (-stats[item[0]]["stars"], item[0].lower()),
-    )
+    def key_fn(item: tuple[str, str]) -> tuple:
+        repo = item[0]
+        stars = -stats[repo]["stars"]
+        downloads = -stats[repo]["downloads"]
+        name = repo.lower()
+
+        if mode == "alfa":
+            return (name,)
+        if mode == "downloads" and include_downloads:
+            return (downloads, stars, name)
+        if mode == "stars_alfa":
+            return (stars, name)
+        if include_downloads:
+            return (stars, downloads, name)
+        return (stars, name)
+
+    return sorted(items, key=key_fn)
 
 
 def normalize_for_diff(text: str) -> str:
@@ -199,7 +216,7 @@ def main() -> None:
         page += 1
 
     ha_rows = []
-    for repo, desc in sort_by_stars_then_name(HA_INTEGRATIONS, stats):
+    for repo, desc in sort_items(HA_INTEGRATIONS, stats, include_downloads=True):
         s = stats[repo]
         icon_cell = (
             f'<img src="{s["icon_url"]}" width="36" height="36" alt="{repo} icon">'
@@ -220,26 +237,26 @@ def main() -> None:
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
         f"| {stats[repo]['stars']} "
         f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
-        for repo, desc in sort_by_stars_then_name(ESPHOME_PROJECTS, stats)
+        for repo, desc in sort_items(ESPHOME_PROJECTS, stats)
     ]
 
     lovelace_rows = [
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
         f"| {stats[repo]['stars']} "
         f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
-        for repo, desc in sort_by_stars_then_name(LOVELACE_CARDS, stats)
+        for repo, desc in sort_items(LOVELACE_CARDS, stats)
     ]
 
     archived_lines = [
         f"- [{repo}](https://github.com/{OWNER}/{repo}) — {desc} ({stats[repo]['stars']} ⭐, last: {stats[repo]['last_commit_raw']})"
-        for repo, desc in sort_by_stars_then_name(ARCHIVED_LIBS, stats)
+        for repo, desc in sort_items(ARCHIVED_LIBS, stats)
     ]
 
     tools_rows = [
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
         f"| {stats[repo]['stars']} "
         f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
-        for repo, desc in sort_by_stars_then_name(TOOLS_PROJECTS, stats)
+        for repo, desc in sort_items(TOOLS_PROJECTS, stats)
     ]
 
     rendered = template_path.read_text(encoding="utf-8")
