@@ -11,7 +11,7 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 
 ![Total stars](https://img.shields.io/github/stars/geertmeersman?affiliations=OWNER&label=Total%20Stars&style=flat)
 ![Followers](https://img.shields.io/github/followers/geertmeersman?label=Followers&style=flat)
-[![GitHub profile](https://img.shields.io/badge/GitHub-geertmeersman-181717?logo=github&logoColor=white)](https://github.com/geertmeersman)
+
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-custom%20integrations-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-custom%20repositories-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/)
 
