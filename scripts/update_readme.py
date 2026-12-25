@@ -202,7 +202,7 @@ def main() -> None:
     for repo, desc in sort_by_stars_then_name(HA_INTEGRATIONS, stats):
         s = stats[repo]
         icon_cell = (
-            f'<img src="{s["icon_url"]}" width="24" height="24" alt="{repo} icon">'
+            f'<img src="{s["icon_url"]}" width="36" height="36" alt="{repo} icon">'
             if s["icon_url"]
             else "—"
         )
