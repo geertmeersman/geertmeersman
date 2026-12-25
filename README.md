@@ -35,6 +35,13 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 | <img src="https://raw.githubusercontent.com/geertmeersman/mbrella/main/custom_components/mbrella/brand/icon.png" width="36" height="36" alt="mbrella icon"> | [mbrella](https://github.com/geertmeersman/mbrella)<br>Mbrella mobility budget | 0 | <span style="white-space: nowrap;">[v0.2.0](https://github.com/geertmeersman/mbrella/releases/latest)</span> | [0](https://github.com/geertmeersman/mbrella/issues) | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/mbrella/commits)</span> | 2 |
 | <img src="https://raw.githubusercontent.com/geertmeersman/solaredge_web/main/custom_components/solaredge_web/brand/icon.png" width="36" height="36" alt="solaredge_web icon"> | [solaredge_web](https://github.com/geertmeersman/solaredge_web)<br>SolarEdge monitoring portal | 0 | <span style="white-space: nowrap;">[v0.2.0](https://github.com/geertmeersman/solaredge_web/releases/latest)</span> | [0](https://github.com/geertmeersman/solaredge_web/issues) | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/solaredge_web/commits)</span> | 2 |
 
+## 🃏 Home Assistant Dashboard Cards
+
+| Card | Stars | Version | Issues | Last commit | Downloads latest release |
+|---|---:|---|---:|---|---|
+| [smappee-ev-card](https://github.com/geertmeersman/smappee-ev-card)<br>Lovelace card for Smappee EV charging stations | 1 | <span style="white-space: nowrap;">[v0.0.15](https://github.com/geertmeersman/smappee-ev-card/releases/latest)</span> | [0](https://github.com/geertmeersman/smappee-ev-card/issues) | <span style="white-space: nowrap;">[1&nbsp;week&nbsp;ago](https://github.com/geertmeersman/smappee-ev-card/commits)</span> | 3 |
+| [garmin-cards](https://github.com/geertmeersman/garmin-cards)<br>Lovelace cards for the Garmin Connect integration | 0 | <span style="white-space: nowrap;">[v0.0.9](https://github.com/geertmeersman/garmin-cards/releases/latest)</span> | [0](https://github.com/geertmeersman/garmin-cards/issues) | <span style="white-space: nowrap;">[6&nbsp;days&nbsp;ago](https://github.com/geertmeersman/garmin-cards/commits)</span> | 4 |
+
 ## ⚡ ESPHome
 
 | Project | Stars | Last commit |
@@ -43,25 +50,18 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 | [nexxtender](https://github.com/geertmeersman/nexxtender)<br>BLE client for the Powerdale Nexxtender EV Charger | 31 | <span style="white-space: nowrap;">[3&nbsp;days&nbsp;ago](https://github.com/geertmeersman/nexxtender/commits)</span> |
 | [esphome_projects](https://github.com/geertmeersman/esphome_projects)<br>Various ESPHome projects | 0 | <span style="white-space: nowrap;">[2026-09-10](https://github.com/geertmeersman/esphome_projects/commits)</span> |
 
-## 🃏 Lovelace Cards
-
-| Card | Stars | Last commit |
-|---|---:|---|
-| [smappee-ev-card](https://github.com/geertmeersman/smappee-ev-card)<br>Lovelace card for Smappee EV charging stations | 1 | <span style="white-space: nowrap;">[1&nbsp;week&nbsp;ago](https://github.com/geertmeersman/smappee-ev-card/commits)</span> |
-| [garmin-cards](https://github.com/geertmeersman/garmin-cards)<br>Lovelace cards for the Garmin Connect integration | 0 | <span style="white-space: nowrap;">[6&nbsp;days&nbsp;ago](https://github.com/geertmeersman/garmin-cards/commits)</span> |
-
 ## 🛠️ Tools & Other Projects
 
-| Project | Stars | Last commit |
-|---|---:|---|
-| [ev-charger-server](https://github.com/geertmeersman/ev-charger-server)<br>Lightweight server for managing and visualizing EV charger data | 2 | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/ev-charger-server/commits)</span> |
-| [tricount-web](https://github.com/geertmeersman/tricount-web)<br>Tricount web interface | 2 | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/tricount-web/commits)</span> |
-| [auth-service](https://github.com/geertmeersman/auth-service)<br>Headless Chromium auth service for Home Assistant integrations (Mbrella, ...) | 0 | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/auth-service/commits)</span> |
-| [github-scripts](https://github.com/geertmeersman/github-scripts)<br>GitHub Dependabot Auto-Merge & Scripts | 0 | <span style="white-space: nowrap;">[yesterday](https://github.com/geertmeersman/github-scripts/commits)</span> |
-| [ha-fleet-monitor](https://github.com/geertmeersman/ha-fleet-monitor)<br>Dashboard to monitor multiple Home Assistant instances | 0 | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/ha-fleet-monitor/commits)</span> |
-| [print-color-test](https://github.com/geertmeersman/print-color-test)<br>Keep your printer's ink flow with color test pages | 0 | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/print-color-test/commits)</span> |
-| [qr-generator](https://github.com/geertmeersman/qr-generator)<br>Self-hosted QR code generator for URLs, SEPA, WiFi, vCards | 0 | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/qr-generator/commits)</span> |
-| [ueberboese-web](https://github.com/geertmeersman/ueberboese-web)<br>Real-time web controller for Bose SoundTouch systems | 0 | <span style="white-space: nowrap;">[2&nbsp;days&nbsp;ago](https://github.com/geertmeersman/ueberboese-web/commits)</span> |
+| Project | Stars | Pulls | Last commit |
+|---|---:|---:|---|
+| [ev-charger-server](https://github.com/geertmeersman/ev-charger-server)<br>Lightweight server for managing and visualizing EV charger data | 2 | <span style="white-space: nowrap;">[5,368](https://hub.docker.com/r/geertmeersman/ev-charger-server)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/ev-charger-server/commits)</span> |
+| [tricount-web](https://github.com/geertmeersman/tricount-web)<br>Tricount web interface | 2 | <span style="white-space: nowrap;">[5,948](https://hub.docker.com/r/geertmeersman/tricount-web)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/tricount-web/commits)</span> |
+| [auth-service](https://github.com/geertmeersman/auth-service)<br>Headless Chromium auth service for Home Assistant integrations (Mbrella, ...) | 0 | <span style="white-space: nowrap;">[245](https://hub.docker.com/r/geertmeersman/auth-service)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/auth-service/commits)</span> |
+| [github-scripts](https://github.com/geertmeersman/github-scripts)<br>GitHub Dependabot Auto-Merge & Scripts | 0 | — | <span style="white-space: nowrap;">[yesterday](https://github.com/geertmeersman/github-scripts/commits)</span> |
+| [ha-fleet-monitor](https://github.com/geertmeersman/ha-fleet-monitor)<br>Dashboard to monitor multiple Home Assistant instances | 0 | <span style="white-space: nowrap;">[2,859](https://hub.docker.com/r/geertmeersman/ha-fleet-monitor)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/ha-fleet-monitor/commits)</span> |
+| [print-color-test](https://github.com/geertmeersman/print-color-test)<br>Keep your printer's ink flow with color test pages | 0 | — | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/print-color-test/commits)</span> |
+| [qr-generator](https://github.com/geertmeersman/qr-generator)<br>Self-hosted QR code generator for URLs, SEPA, WiFi, vCards | 0 | <span style="white-space: nowrap;">[2,523](https://hub.docker.com/r/geertmeersman/qr-generator)</span> | <span style="white-space: nowrap;">[today](https://github.com/geertmeersman/qr-generator/commits)</span> |
+| [ueberboese-web](https://github.com/geertmeersman/ueberboese-web)<br>Real-time web controller for Bose SoundTouch systems | 0 | <span style="white-space: nowrap;">[1,278](https://hub.docker.com/r/geertmeersman/ueberboese-web)</span> | <span style="white-space: nowrap;">[2&nbsp;days&nbsp;ago](https://github.com/geertmeersman/ueberboese-web/commits)</span> |
 
 ## 🐍 Python Libraries
 
@@ -78,4 +78,4 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 
 </details>
 
-<sub>Last updated: 2026-12-25 21:06 UTC</sub>
+<sub>Last updated: 2026-12-25 21:12 UTC</sub>
