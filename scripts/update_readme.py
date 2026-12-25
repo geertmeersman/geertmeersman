@@ -65,9 +65,11 @@ DOCKER_IMAGES: dict[str, str] = {
     "auth-service": "auth-service",
     "ev-charger-server": "ev-charger-server",
     "ha-fleet-monitor": "ha-fleet-monitor",
+    "print-color-test": "print-color-test",
     "qr-generator": "qr-generator",
     "tricount-web": "tricount-web",
     "ueberboese-web": "ueberboese-web",
+    "github-scripts": "github-scripts",
 }
 
 
