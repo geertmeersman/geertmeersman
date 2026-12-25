@@ -22,22 +22,22 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 |---|---|---:|---|---:|---|---|
 {{HA_INTEGRATIONS_TABLE}}
 
+## 🃏 Home Assistant Dashboard Cards
+
+| Card | Stars | Version | Issues | Last commit | Downloads latest release |
+|---|---:|---|---:|---|---|
+{{LOVELACE_TABLE}}
+
 ## ⚡ ESPHome
 
 | Project | Stars | Last commit |
 |---|---:|---|
 {{ESPHOME_TABLE}}
 
-## 🃏 Lovelace Cards
-
-| Card | Stars | Last commit |
-|---|---:|---|
-{{LOVELACE_TABLE}}
-
 ## 🛠️ Tools & Other Projects
 
-| Project | Stars | Last commit |
-|---|---:|---|
+| Project | Stars | Pulls | Last commit |
+|---|---:|---:|---|
 {{TOOLS_TABLE}}
 
 ## 🐍 Python Libraries

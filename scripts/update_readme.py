@@ -11,6 +11,7 @@ from pathlib import Path
 
 OWNER = "geertmeersman"
 API_BASE = "https://api.github.com"
+DOCKER_NAMESPACE = OWNER
 SORT_BY = os.environ.get("README_SORT_BY", "stars_downloads_alfa").lower()
 
 HA_INTEGRATIONS = [
@@ -30,15 +31,15 @@ HA_INTEGRATIONS = [
     ("youfone", "Youfone services"),
 ]
 
+LOVELACE_CARDS = [
+    ("garmin-cards", "Lovelace cards for the Garmin Connect integration"),
+    ("smappee-ev-card", "Lovelace card for Smappee EV charging stations"),
+]
+
 ESPHOME_PROJECTS = [
     ("nexxtender", "BLE client for the Powerdale Nexxtender EV Charger"),
     ("energie-meter", "Water and gas usage sensor using a TCRT5000 Infrared Reflective Sensor"),
     ("esphome_projects", "Various ESPHome projects"),
-]
-
-LOVELACE_CARDS = [
-    ("garmin-cards", "Lovelace cards for the Garmin Connect integration"),
-    ("smappee-ev-card", "Lovelace card for Smappee EV charging stations"),
 ]
 
 ARCHIVED_LIBS = [
@@ -59,6 +60,15 @@ TOOLS_PROJECTS = [
     ("ueberboese-web", "Real-time web controller for Bose SoundTouch systems"),
     ("github-scripts", "GitHub Dependabot Auto-Merge & Scripts"),
 ]
+
+DOCKER_IMAGES: dict[str, str] = {
+    "auth-service": "auth-service",
+    "ev-charger-server": "ev-charger-server",
+    "ha-fleet-monitor": "ha-fleet-monitor",
+    "qr-generator": "qr-generator",
+    "tricount-web": "tricount-web",
+    "ueberboese-web": "ueberboese-web",
+}
 
 
 def gh_get(path: str, token: str | None) -> dict | list | None:
@@ -86,6 +96,23 @@ def url_exists(url: str) -> bool:
             return 200 <= resp.status < 300
     except Exception:
         return False
+
+
+def fetch_docker_pulls(docker_repo: str | None) -> int | None:
+    if not docker_repo:
+        return None
+    url = f"https://hub.docker.com/v2/repositories/{DOCKER_NAMESPACE}/{docker_repo}/"
+    req = urllib.request.Request(url, headers={"User-Agent": "readme-updater-script"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return int(data.get("pull_count", 0))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    except Exception:
+        return None
 
 
 def badge_escape(text: str) -> str:
@@ -116,7 +143,7 @@ def nowrap_link(label: str, url: str) -> str:
     return f'<span style="white-space: nowrap;">[{label}]({url})</span>'
 
 
-def fetch_repo_stats(repo: str, token: str | None, now_utc: datetime) -> dict:
+def fetch_repo_stats(repo: str, token: str | None, now_utc: datetime, *, check_icon: bool = False) -> dict:
     repo_data = gh_get(f"/repos/{OWNER}/{repo}", token) or {}
     release_data = gh_get(f"/repos/{OWNER}/{repo}/releases/latest", token) or {}
 
@@ -128,11 +155,14 @@ def fetch_repo_stats(repo: str, token: str | None, now_utc: datetime) -> dict:
     pushed = repo_data.get("pushed_at") or repo_data.get("updated_at")
     default_branch = repo_data.get("default_branch") or "main"
 
-    icon_url = (
-        f"https://raw.githubusercontent.com/{OWNER}/{repo}/{default_branch}"
-        f"/custom_components/{repo}/brand/icon.png"
-    )
-    has_icon = url_exists(icon_url)
+    icon_url = None
+    if check_icon:
+        candidate = (
+            f"https://raw.githubusercontent.com/{OWNER}/{repo}/{default_branch}"
+            f"/custom_components/{repo}/brand/icon.png"
+        )
+        if url_exists(candidate):
+            icon_url = candidate
 
     return {
         "stars": int(repo_data.get("stargazers_count", 0)),
@@ -141,7 +171,7 @@ def fetch_repo_stats(repo: str, token: str | None, now_utc: datetime) -> dict:
         "last_commit": fmt_relative_date(pushed, now_utc),
         "release": tag,
         "downloads": downloads,
-        "icon_url": icon_url if has_icon else None,
+        "icon_url": icon_url,
     }
 
 
@@ -171,6 +201,36 @@ def sort_items(
     return sorted(items, key=key_fn)
 
 
+def render_release_table_rows(
+    items: list[tuple[str, str]],
+    stats: dict[str, dict],
+    *,
+    with_icon: bool = False,
+) -> list[str]:
+    rows: list[str] = []
+    for repo, desc in sort_items(items, stats, include_downloads=True):
+        s = stats[repo]
+        cells = []
+        if with_icon:
+            icon_cell = (
+                f'<img src="{s["icon_url"]}" width="36" height="36" alt="{repo} icon">'
+                if s["icon_url"]
+                else "—"
+            )
+            cells.append(icon_cell)
+
+        cells.extend([
+            f"[{repo}](https://github.com/{OWNER}/{repo})<br>{desc}",
+            str(s["stars"]),
+            nowrap_link(s["release"], f"https://github.com/{OWNER}/{repo}/releases/latest"),
+            f"[{s['open_issues']}](https://github.com/{OWNER}/{repo}/issues)",
+            nowrap_link(s["last_commit"], f"https://github.com/{OWNER}/{repo}/commits"),
+            str(s["downloads"]),
+        ])
+        rows.append("| " + " | ".join(cells) + " |")
+    return rows
+
+
 def normalize_for_diff(text: str) -> str:
     return re.sub(
         r"<sub>Last updated: .*? UTC</sub>",
@@ -189,17 +249,19 @@ def main() -> None:
     user_data = gh_get(f"/users/{OWNER}", token) or {}
     followers = int(user_data.get("followers", 0))
 
+    ha_repos = {r for r, _ in HA_INTEGRATIONS}
     all_repos = (
         [r for r, _ in HA_INTEGRATIONS]
-        + [r for r, _ in ESPHOME_PROJECTS]
         + [r for r, _ in LOVELACE_CARDS]
+        + [r for r, _ in ESPHOME_PROJECTS]
         + [r for r, _ in ARCHIVED_LIBS]
         + [r for r, _ in TOOLS_PROJECTS]
     )
 
     stats: dict[str, dict] = {}
     for repo in dict.fromkeys(all_repos):
-        stats[repo] = fetch_repo_stats(repo, token, now_utc)
+        stats[repo] = fetch_repo_stats(repo, token, now_utc, check_icon=repo in ha_repos)
+        stats[repo]["docker_pulls"] = fetch_docker_pulls(DOCKER_IMAGES.get(repo))
 
     # Total stars over owned public repos (via pagination)
     total_stars = 0
@@ -215,23 +277,8 @@ def main() -> None:
             break
         page += 1
 
-    ha_rows = []
-    for repo, desc in sort_items(HA_INTEGRATIONS, stats, include_downloads=True):
-        s = stats[repo]
-        icon_cell = (
-            f'<img src="{s["icon_url"]}" width="36" height="36" alt="{repo} icon">'
-            if s["icon_url"]
-            else "—"
-        )
-        ha_rows.append(
-            f"| {icon_cell} "
-            f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
-            f"| {s['stars']} "
-            f"| {nowrap_link(s['release'], f'https://github.com/{OWNER}/{repo}/releases/latest')} "
-            f"| [{s['open_issues']}](https://github.com/{OWNER}/{repo}/issues) "
-            f"| {nowrap_link(s['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} "
-            f"| {s['downloads']} |"
-        )
+    ha_rows = render_release_table_rows(HA_INTEGRATIONS, stats, with_icon=True)
+    lovelace_rows = render_release_table_rows(LOVELACE_CARDS, stats, with_icon=False)
 
     esphome_rows = [
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
@@ -240,34 +287,41 @@ def main() -> None:
         for repo, desc in sort_items(ESPHOME_PROJECTS, stats)
     ]
 
-    lovelace_rows = [
-        f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
-        f"| {stats[repo]['stars']} "
-        f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
-        for repo, desc in sort_items(LOVELACE_CARDS, stats)
-    ]
-
     archived_lines = [
         f"- [{repo}](https://github.com/{OWNER}/{repo}) — {desc} ({stats[repo]['stars']} ⭐, last: {stats[repo]['last_commit_raw']})"
         for repo, desc in sort_items(ARCHIVED_LIBS, stats)
     ]
 
-    tools_rows = [
-        f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
-        f"| {stats[repo]['stars']} "
-        f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
-        for repo, desc in sort_items(TOOLS_PROJECTS, stats)
-    ]
+    tools_rows = []
+    for repo, desc in sort_items(TOOLS_PROJECTS, stats):
+        s = stats[repo]
+        docker_repo = DOCKER_IMAGES.get(repo)
+        pulls = s.get("docker_pulls")
+        if docker_repo and pulls is not None:
+            pulls_cell = (
+                f'<span style="white-space: nowrap;">'
+                f'[{pulls:,}](https://hub.docker.com/r/{DOCKER_NAMESPACE}/{docker_repo})'
+                f'</span>'
+            )
+        else:
+            pulls_cell = "—"
+
+        tools_rows.append(
+            f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
+            f"| {s['stars']} "
+            f"| {pulls_cell} "
+            f"| {nowrap_link(s['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
+        )
 
     rendered = template_path.read_text(encoding="utf-8")
     replacements = {
         "{{TOTAL_STARS}}": badge_escape(str(total_stars)),
         "{{FOLLOWERS}}": badge_escape(str(followers)),
         "{{HA_INTEGRATIONS_TABLE}}": "\n".join(ha_rows),
-        "{{ESPHOME_TABLE}}": "\n".join(esphome_rows),
         "{{LOVELACE_TABLE}}": "\n".join(lovelace_rows),
-        "{{ARCHIVED_LIBS_LIST}}": "\n".join(archived_lines),
+        "{{ESPHOME_TABLE}}": "\n".join(esphome_rows),
         "{{TOOLS_TABLE}}": "\n".join(tools_rows),
+        "{{ARCHIVED_LIBS_LIST}}": "\n".join(archived_lines),
         "{{UPDATED_AT}}": now_utc.strftime("%Y-%m-%d %H:%M"),
     }
     for key, value in replacements.items():
