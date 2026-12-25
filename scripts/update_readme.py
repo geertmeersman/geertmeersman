@@ -91,13 +91,31 @@ def badge_escape(text: str) -> str:
     return text.replace("-", "--").replace("_", "__").replace(" ", "%20")
 
 
-def fmt_date(iso_str: str | None) -> str:
+def fmt_relative_date(iso_str: str | None, now_utc: datetime, fallback_days: int = 30) -> str:
     if not iso_str:
         return "—"
-    return iso_str[:10]
+
+    parsed = datetime.fromisoformat(iso_str.replace("Z", "+00:00")).astimezone(UTC)
+    delta_days = (now_utc.date() - parsed.date()).days
+
+    if delta_days <= 0:
+        return "today"
+    if delta_days == 1:
+        return "yesterday"
+    if delta_days < 7:
+        return f"{delta_days}&nbsp;days&nbsp;ago"
+    if delta_days < fallback_days:
+        weeks = delta_days // 7
+        unit = "week" if weeks == 1 else "weeks"
+        return f"{weeks}&nbsp;{unit}&nbsp;ago"
+    return parsed.strftime("%Y-%m-%d")
 
 
-def fetch_repo_stats(repo: str, token: str | None) -> dict:
+def nowrap_link(label: str, url: str) -> str:
+    return f'<span style="white-space: nowrap;">[{label}]({url})</span>'
+
+
+def fetch_repo_stats(repo: str, token: str | None, now_utc: datetime) -> dict:
     repo_data = gh_get(f"/repos/{OWNER}/{repo}", token) or {}
     release_data = gh_get(f"/repos/{OWNER}/{repo}/releases/latest", token) or {}
 
@@ -118,11 +136,22 @@ def fetch_repo_stats(repo: str, token: str | None) -> dict:
     return {
         "stars": int(repo_data.get("stargazers_count", 0)),
         "open_issues": int(repo_data.get("open_issues_count", 0)),
-        "last_commit": fmt_date(pushed),
+        "last_commit_raw": pushed[:10] if pushed else "—",
+        "last_commit": fmt_relative_date(pushed, now_utc),
         "release": tag,
         "downloads": downloads,
         "icon_url": icon_url if has_icon else None,
     }
+
+
+def sort_by_stars_then_name(
+    items: list[tuple[str, str]],
+    stats: dict[str, dict],
+) -> list[tuple[str, str]]:
+    return sorted(
+        items,
+        key=lambda item: (-stats[item[0]]["stars"], item[0].lower()),
+    )
 
 
 def normalize_for_diff(text: str) -> str:
@@ -138,6 +167,7 @@ def main() -> None:
     root = Path(__file__).resolve().parent.parent
     template_path = root / "README.md.tpl"
     output_path = root / "README.md"
+    now_utc = datetime.now(UTC)
 
     user_data = gh_get(f"/users/{OWNER}", token) or {}
     followers = int(user_data.get("followers", 0))
@@ -152,7 +182,7 @@ def main() -> None:
 
     stats: dict[str, dict] = {}
     for repo in dict.fromkeys(all_repos):
-        stats[repo] = fetch_repo_stats(repo, token)
+        stats[repo] = fetch_repo_stats(repo, token, now_utc)
 
     # Total stars over owned public repos (via pagination)
     total_stars = 0
@@ -169,7 +199,7 @@ def main() -> None:
         page += 1
 
     ha_rows = []
-    for repo, desc in HA_INTEGRATIONS:
+    for repo, desc in sort_by_stars_then_name(HA_INTEGRATIONS, stats):
         s = stats[repo]
         icon_cell = (
             f'<img src="{s["icon_url"]}" width="24" height="24" alt="{repo} icon">'
@@ -180,39 +210,37 @@ def main() -> None:
             f"| {icon_cell} "
             f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
             f"| {s['stars']} "
-            f"| [{s['release']}](https://github.com/{OWNER}/{repo}/releases/latest) "
+            f"| {nowrap_link(s['release'], f'https://github.com/{OWNER}/{repo}/releases/latest')} "
             f"| [{s['open_issues']}](https://github.com/{OWNER}/{repo}/issues) "
-            f"| [{s['last_commit']}](https://github.com/{OWNER}/{repo}/commits) "
+            f"| {nowrap_link(s['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} "
             f"| {s['downloads']} |"
         )
 
     esphome_rows = [
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
         f"| {stats[repo]['stars']} "
-        f"| [{stats[repo]['last_commit']}](https://github.com/{OWNER}/{repo}/commits) |"
-        for repo, desc in ESPHOME_PROJECTS
+        f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
+        for repo, desc in sort_by_stars_then_name(ESPHOME_PROJECTS, stats)
     ]
 
     lovelace_rows = [
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
         f"| {stats[repo]['stars']} "
-        f"| [{stats[repo]['last_commit']}](https://github.com/{OWNER}/{repo}/commits) |"
-        for repo, desc in LOVELACE_CARDS
+        f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
+        for repo, desc in sort_by_stars_then_name(LOVELACE_CARDS, stats)
     ]
 
     archived_lines = [
-        f"- [{repo}](https://github.com/{OWNER}/{repo}) — {desc} ({stats[repo]['stars']} ⭐, last: {stats[repo]['last_commit']})"
-        for repo, desc in ARCHIVED_LIBS
+        f"- [{repo}](https://github.com/{OWNER}/{repo}) — {desc} ({stats[repo]['stars']} ⭐, last: {stats[repo]['last_commit_raw']})"
+        for repo, desc in sort_by_stars_then_name(ARCHIVED_LIBS, stats)
     ]
 
     tools_rows = [
         f"| [{repo}](https://github.com/{OWNER}/{repo})<br>{desc} "
         f"| {stats[repo]['stars']} "
-        f"| [{stats[repo]['last_commit']}](https://github.com/{OWNER}/{repo}/commits) |"
-        for repo, desc in TOOLS_PROJECTS
+        f"| {nowrap_link(stats[repo]['last_commit'], f'https://github.com/{OWNER}/{repo}/commits')} |"
+        for repo, desc in sort_by_stars_then_name(TOOLS_PROJECTS, stats)
     ]
-
-    now_utc = datetime.now(UTC).strftime("%Y-%m-%d %H:%M")
 
     rendered = template_path.read_text(encoding="utf-8")
     replacements = {
@@ -223,7 +251,7 @@ def main() -> None:
         "{{LOVELACE_TABLE}}": "\n".join(lovelace_rows),
         "{{ARCHIVED_LIBS_LIST}}": "\n".join(archived_lines),
         "{{TOOLS_TABLE}}": "\n".join(tools_rows),
-        "{{UPDATED_AT}}": now_utc,
+        "{{UPDATED_AT}}": now_utc.strftime("%Y-%m-%d %H:%M"),
     }
     for key, value in replacements.items():
         rendered = rendered.replace(key, value)
