@@ -17,6 +17,7 @@ SORT_BY = os.environ.get("README_SORT_BY", "stars_downloads_alfa").lower()
 HA_INTEGRATIONS = [
     ("aa_drink", "AA Drink Boost Club"),
     ("cloudlibrary", "Cloud Library integration"),
+    ("decathlon", "Home Assistant integration for Decathlon loyalty account - sensors for profile, vouchers and gift cards"),
     ("eeveemobility", "Eevee Mobility"),
     ("miwa", "MIWA BE waste services"),
     ("mbrella", "Mbrella mobility budget"),
