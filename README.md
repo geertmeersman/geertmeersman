@@ -34,6 +34,7 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 | <img src="https://raw.githubusercontent.com/geertmeersman/modalizy/main/custom_components/modalizy/brand/icon.png" width="36" height="36" alt="modalizy icon"> | [modalizy](https://github.com/geertmeersman/modalizy)<br>Modalizy mobility budget | 0 | <span style="white-space: nowrap;">[v1.2.4](https://github.com/geertmeersman/modalizy/releases/latest)</span> | [0](https://github.com/geertmeersman/modalizy/issues) | <span style="white-space: nowrap;">[4&nbsp;days&nbsp;ago](https://github.com/geertmeersman/modalizy/commits)</span> | 7 |
 | <img src="https://raw.githubusercontent.com/geertmeersman/xtra/main/custom_components/xtra/brand/icon.png" width="36" height="36" alt="xtra icon"> | [xtra](https://github.com/geertmeersman/xtra)<br>Xtra (Colruyt Group) loyalty card | 0 | <span style="white-space: nowrap;">[v1.4.5](https://github.com/geertmeersman/xtra/releases/latest)</span> | [0](https://github.com/geertmeersman/xtra/issues) | <span style="white-space: nowrap;">[4&nbsp;days&nbsp;ago](https://github.com/geertmeersman/xtra/commits)</span> | 7 |
 | <img src="https://raw.githubusercontent.com/geertmeersman/mbrella/main/custom_components/mbrella/brand/icon.png" width="36" height="36" alt="mbrella icon"> | [mbrella](https://github.com/geertmeersman/mbrella)<br>Mbrella mobility budget | 0 | <span style="white-space: nowrap;">[v0.2.0](https://github.com/geertmeersman/mbrella/releases/latest)</span> | [0](https://github.com/geertmeersman/mbrella/issues) | <span style="white-space: nowrap;">[5&nbsp;days&nbsp;ago](https://github.com/geertmeersman/mbrella/commits)</span> | 3 |
+| <img src="https://raw.githubusercontent.com/geertmeersman/decathlon/main/custom_components/decathlon/brand/icon.png" width="36" height="36" alt="decathlon icon"> | [decathlon](https://github.com/geertmeersman/decathlon)<br>Home Assistant integration for Decathlon loyalty account - sensors for profile, vouchers and gift cards | 0 | <span style="white-space: nowrap;">[v0.2.1](https://github.com/geertmeersman/decathlon/releases/latest)</span> | [0](https://github.com/geertmeersman/decathlon/issues) | <span style="white-space: nowrap;">[yesterday](https://github.com/geertmeersman/decathlon/commits)</span> | 2 |
 
 ## 🃏 Home Assistant Dashboard Cards
 
@@ -78,4 +79,4 @@ Beyond Home Assistant, I tinker with ESPHome hardware projects, build self-hoste
 
 </details>
 
-<sub>Last updated: 2027-01-02 15:35 UTC</sub>
+<sub>Last updated: 2027-01-02 15:37 UTC</sub>
