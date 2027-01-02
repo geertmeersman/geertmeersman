@@ -216,7 +216,7 @@ def render_release_table_rows(
         cells = []
         if with_icon:
             icon_cell = (
-                f'<img src="{s["icon_url"]}" width="36" height="36" alt="{repo} icon">'
+                f'<img src="{s["icon_url"]}" width="128" height="128" alt="{repo} icon">'
                 if s["icon_url"]
                 else "—"
             )
